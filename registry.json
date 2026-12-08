@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "registry_name": "VetroBox Community Packs (CC BY-NC-SA 4.0)",
+  "license_notice": "所有角色扩展形象包均遵循 CC BY-NC-SA 4.0 协议（原设 ZipZipPipe / 胖次狐），仅限个人非商用自用与署名共享。",
+  "packs": [
+    {
+      "id": "dafeiyu",
+      "name": "大肥鱼",
+      "subtitle": "DeepSeek · 深海鲸鱼娘",
+      "version": "1.0.0",
+      "license": "CC BY-NC-SA 4.0",
+      "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+      "source_url": "https://github.com/whiteboxlab/vetrobox-packs",
+      "size_mb": 29.81,
+      "sha256": "ac0d86a2e7b1d0ca632c2dcdd7b8897db026619728fb8bc69d820e2dbea45465",
+      "download_url": "https://github.com/whiteboxlab/vetrobox-packs/releases/download/v1.0.0/dafeiyu-v1.0.0.zip",
+      "preview_url": "https://raw.githubusercontent.com/whiteboxlab/vetrobox-packs/main/previews/dafeiyu-preview.jpg",
+      "tags": [
+        "2k-wallpaper",
+        "vp9-live-pet",
+        "5-states",
+        "deepseek"
+      ]
+    },
+    {
+      "id": "hajimi",
+      "name": "哈基米",
+      "subtitle": "Gemini · 四角星猫耳",
+      "version": "1.0.0",
+      "license": "CC BY-NC-SA 4.0",
+      "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· 立绘/Q版参考 DesktopGeminiGirl & pa-cafe · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+      "source_url": "https://github.com/whiteboxlab/vetrobox-packs",
+      "size_mb": 33.16,
+      "sha256": "6b2750ac1fb97f57e390f04c0652bc134e9e2128fec3a421a4195a2cf38b7611",
+      "download_url": "https://github.com/whiteboxlab/vetrobox-packs/releases/download/v1.0.0/hajimi-v1.0.0.zip",
+      "preview_url": "https://raw.githubusercontent.com/whiteboxlab/vetrobox-packs/main/previews/hajimi-preview.jpg",
+      "tags": [
+        "2k-wallpaper",
+        "vp9-live-pet",
+        "5-states",
+        "gemini"
+      ]
+    },
+    {
+      "id": "daxiaojie",
+      "name": "大小姐",
+      "subtitle": "Claude · 橘发星芒学者",
+      "version": "1.0.0",
+      "license": "CC BY-NC-SA 4.0",
+      "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe / aklnaaw · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+      "source_url": "https://github.com/whiteboxlab/vetrobox-packs",
+      "size_mb": 29.82,
+      "sha256": "adcf72dd8812855d1dc7cde903f4ca6d23eedc0202bae63466877afa61b06378",
+      "download_url": "https://github.com/whiteboxlab/vetrobox-packs/releases/download/v1.0.0/daxiaojie-v1.0.0.zip",
+      "preview_url": "https://raw.githubusercontent.com/whiteboxlab/vetrobox-packs/main/previews/daxiaojie-preview.jpg",
+      "tags": [
+        "2k-wallpaper",
+        "vp9-live-pet",
+        "5-states",
+        "claude"
+      ]
+    },
+    {
+      "id": "xiaobailong",
+      "name": "小白龙",
+      "subtitle": "GPT · 银发紫晶白龙娘",
+      "version": "1.0.0",
+      "license": "CC BY-NC-SA 4.0",
+      "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe / gpt-niang · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+      "source_url": "https://github.com/whiteboxlab/vetrobox-packs",
+      "size_mb": 29.64,
+      "sha256": "443f7ae859b1ee2afa60bec818abe5057d231da9f8d94ec5958d5d956948710c",
+      "download_url": "https://github.com/whiteboxlab/vetrobox-packs/releases/download/v1.0.0/xiaobailong-v1.0.0.zip",
+      "preview_url": "https://raw.githubusercontent.com/whiteboxlab/vetrobox-packs/main/previews/xiaobailong-preview.jpg",
+      "tags": [
+        "2k-wallpaper",
+        "vp9-live-pet",
+        "5-states",
+        "gpt"
+      ]
+    }
+  ]
+}

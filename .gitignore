@@ -1,0 +1,6 @@
+# Release ZIP archives are published as GitHub Release assets, not tracked in Git history
+dist/
+*.zip
+__pycache__/
+.DS_Store
+Thumbs.db
