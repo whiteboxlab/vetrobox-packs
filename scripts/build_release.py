@@ -1,8 +1,9 @@
-"""Build clean VetroPack release ZIPs, preview cards, SHA256SUMS.txt, and registry.json.
+"""Build clean VetroPack v2 release ZIPs (with bundled phrases.json), preview cards,
+SHA256SUMS.txt, and registry.json.
 
 Usage:
     uv run --no-project --with pillow python scripts/build_release.py \
-        --source-dir /path/to/packs --version 1.0.0 --tag v1.0.0
+        --source-dir /path/to/packs --version 2.0.0 --tag v2.0.0
 """
 from __future__ import annotations
 
@@ -19,20 +20,20 @@ REPO_SLUG = "whiteboxlab/vetrobox-packs"
 
 PACK_META = {
     "dafeiyu": {
-        "tags": ["2k-wallpaper", "vp9-live-pet", "5-states", "deepseek"],
-        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+        "tags": ["vetropack-v2", "bundled-phrases", "2k-wallpaper", "vp9-live-pet", "5-states", "deepseek"],
+        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe · VetroBox 2K 动态壁纸、5 态透明桌宠与全套台词衍生",
     },
     "hajimi": {
-        "tags": ["2k-wallpaper", "vp9-live-pet", "5-states", "gemini"],
-        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· 立绘/Q版参考 DesktopGeminiGirl & pa-cafe · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+        "tags": ["vetropack-v2", "bundled-phrases", "2k-wallpaper", "vp9-live-pet", "5-states", "gemini"],
+        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· 立绘/Q版参考 DesktopGeminiGirl & pa-cafe · VetroBox 2K 动态壁纸、5 态透明桌宠与全套台词衍生",
     },
     "daxiaojie": {
-        "tags": ["2k-wallpaper", "vp9-live-pet", "5-states", "claude"],
-        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe / aklnaaw · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+        "tags": ["vetropack-v2", "bundled-phrases", "2k-wallpaper", "vp9-live-pet", "5-states", "claude"],
+        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe / aklnaaw · VetroBox 2K 动态壁纸、5 态透明桌宠与全套台词衍生",
     },
     "xiaobailong": {
-        "tags": ["2k-wallpaper", "vp9-live-pet", "5-states", "gpt"],
-        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe / gpt-niang · VetroBox 2K 动态壁纸与 5 态透明桌宠衍生",
+        "tags": ["vetropack-v2", "bundled-phrases", "2k-wallpaper", "vp9-live-pet", "5-states", "gpt"],
+        "credit": "原设 ZipZipPipe（胖次狐 / 上善无形）· Q版参考 pa-cafe / gpt-niang · VetroBox 2K 动态壁纸、5 态透明桌宠与全套台词衍生",
     },
 }
 
@@ -49,8 +50,22 @@ def sha256_file(path: Path) -> str:
 
 def referenced_files(cfg: dict) -> list[str]:
     files: list[str] = []
+    if isinstance(cfg.get("avatar"), str) and cfg["avatar"].strip():
+        files.append(cfg["avatar"].strip())
+
+    # VetroPack v2 open states dictionary
+    states = cfg.get("states")
+    if isinstance(states, dict):
+        for spec in states.values():
+            if not isinstance(spec, dict):
+                continue
+            for sk in ("image", "video"):
+                v = spec.get(sk)
+                if isinstance(v, str) and v.strip():
+                    files.append(v.strip())
+
+    # Legacy v1 flat fields (if present)
     for k in (
-        "avatar",
         "chibi",
         "chibi_focus",
         "chibi_remind",
@@ -65,11 +80,18 @@ def referenced_files(cfg: dict) -> list[str]:
         v = cfg.get(k)
         if isinstance(v, str) and v.strip():
             files.append(v.strip())
+
     for bg in cfg.get("backgrounds") or []:
         for bk in ("file", "video"):
             v = bg.get(bk)
             if isinstance(v, str) and v.strip():
                 files.append(v.strip())
+
+    # Bundled phrases.json
+    pf = cfg.get("phrases_file")
+    if isinstance(pf, str) and pf.strip():
+        files.append(pf.strip())
+
     # Deduplicate preserving order
     seen: set[str] = set()
     out: list[str] = []
@@ -81,15 +103,13 @@ def referenced_files(cfg: dict) -> list[str]:
 
 
 def build_preview_card(pack_dir: Path, cid: str, out_jpg: Path) -> None:
-    """Create a crisp 960x540 gallery card combining the 2K scene backdrop + 4-state chibis."""
+    """Create a crisp 960x540 gallery card combining the 2K scene backdrop + 5-state chibis."""
     bg_path = pack_dir / "bg_v6.webp"
     if not bg_path.exists():
         bg_path = pack_dir / "bg_sword.jpg"
     bg = Image.open(bg_path).convert("RGBA")
-    # Center-crop 16:9 to 960x540
     bg = bg.resize((960, 540), Image.Resampling.LANCZOS)
 
-    # Subtle bottom-left vignette scrim so 4-state chibis pop cleanly without hiding the wallpaper
     overlay = Image.new("RGBA", (960, 540), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
     for y in range(290, 540):
@@ -97,7 +117,6 @@ def build_preview_card(pack_dir: Path, cid: str, out_jpg: Path) -> None:
         od.line([(0, y), (960, y)], fill=(12, 14, 20, a))
     card = Image.alpha_composite(bg, overlay)
 
-    # Place all 5 chibi states cleanly along bottom-left tray
     chibi_names = ["chibi.png", "chibi_focus.png", "chibi_remind.png", "chibi_pout.png", "chibi_sleep.png"]
     for idx, fname in enumerate(chibi_names):
         cp = pack_dir / fname
@@ -117,8 +136,8 @@ def main() -> None:
         default=Path(os.environ.get("VETROBOX_PACKS_SRC", "")),
         help="Directory containing dafeiyu/, hajimi/, daxiaojie/, xiaobailong/ folders",
     )
-    ap.add_argument("--version", default="1.0.0")
-    ap.add_argument("--tag", default="v1.0.0")
+    ap.add_argument("--version", default="2.0.0")
+    ap.add_argument("--tag", default="v2.0.0")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "dist")
     args = ap.parse_args()
 
@@ -138,13 +157,16 @@ def main() -> None:
         raw_cfg = json.loads(pj.read_text(encoding="utf-8"))
         meta = PACK_META[cid]
 
-        # Normalize release pack.json cleanly (full 4-state VP9 video + zero unused portrait bloat)
+        # Normalize release VetroPack v2 manifest (5-state VP9 video + bundled phrases.json, zero unused portrait bloat)
         clean_cfg = dict(raw_cfg)
+        clean_cfg["schema_version"] = 2
         clean_cfg["id"] = cid
         clean_cfg["renderer"] = "video"
         clean_cfg["portrait"] = None
         clean_cfg["credit"] = meta["credit"]
         clean_cfg["license"] = "CC BY-NC-SA 4.0"
+        if not clean_cfg.get("phrases_file") and (pdir / "phrases.json").is_file():
+            clean_cfg["phrases_file"] = "phrases.json"
 
         asset_files = referenced_files(clean_cfg)
         for rel in asset_files:
@@ -155,17 +177,20 @@ def main() -> None:
         zip_name = f"{cid}-v{args.version}.zip"
         zip_path = args.out_dir / zip_name
 
-        # Build clean, deterministic ZIP (stored for already-compressed media, deflated for JSON)
         with zipfile.ZipFile(zip_path, "w") as zf:
-            zi = zipfile.ZipInfo(f"{cid}/pack.json", date_time=(2026, 12, 8, 0, 0, 0))
+            zi = zipfile.ZipInfo(f"{cid}/pack.json", date_time=(2026, 12, 10, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zf.writestr(zi, (json.dumps(clean_cfg, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
             for rel in asset_files:
                 src = pdir / rel
                 ext = src.suffix.lower()
-                zi = zipfile.ZipInfo(f"{cid}/{rel}", date_time=(2026, 12, 8, 0, 0, 0))
-                zi.compress_type = zipfile.ZIP_STORED if ext in {".mp4", ".webm", ".webp", ".jpg", ".jpeg", ".png"} else zipfile.ZIP_DEFLATED
+                zi = zipfile.ZipInfo(f"{cid}/{rel}", date_time=(2026, 12, 10, 0, 0, 0))
+                zi.compress_type = (
+                    zipfile.ZIP_STORED
+                    if ext in {".mp4", ".webm", ".webp", ".jpg", ".jpeg", ".png"}
+                    else zipfile.ZIP_DEFLATED
+                )
                 zf.writestr(zi, src.read_bytes())
 
         digest = sha256_file(zip_path)
@@ -194,8 +219,8 @@ def main() -> None:
         print(f"[PACK] {zip_name:24s} | {len(asset_files)+1:2d} files | {size_mb:5.2f} MB | sha256={digest[:16]}...")
 
     manifest = {
-        "schema_version": 1,
-        "registry_name": "VetroBox Community Packs (CC BY-NC-SA 4.0)",
+        "schema_version": 2,
+        "registry_name": "VetroBox Community Packs v2 (CC BY-NC-SA 4.0)",
         "license_notice": "所有角色扩展形象包均遵循 CC BY-NC-SA 4.0 协议（原设 ZipZipPipe / 胖次狐），仅限个人非商用自用与署名共享。",
         "packs": manifest_packs,
     }

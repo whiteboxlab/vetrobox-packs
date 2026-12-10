@@ -2,13 +2,15 @@
 
 [简体中文](README.md) · [Credits & Attribution](CREDITS.md) · [Main App: VetroBox (MIT)](https://github.com/whiteboxlab/vetrobox)
 
-Independent community character pack registry for [VetroBox](https://github.com/whiteboxlab/vetrobox). Each pack includes a **2K `2560×1440 @ 24fps` seamless live wallpaper**, a classic static backdrop, and **5-state `512×512 @ 24fps` transparent VP9 animated desktop pets** (idle, laptop focus, bell remind, tsundere pout, and cozy sleep).
+Independent community character pack registry for [VetroBox](https://github.com/whiteboxlab/vetrobox) (**VetroPack v2**). Each pack is a self-contained bundle with a **2K `2560×1440 @ 24fps` seamless live wallpaper**, a classic static backdrop, **5-state `512×512 @ 24fps` transparent VP9 animated desktop pets** (idle, focus, remind, pout, sleep), and **77 bundled persona dialogue lines (`phrases.json` across all 19 categories)**.
+
+> **Live Sample Reference for AI Pack Authoring**: After installing any sample pack, ask your AI agent to inspect it via `vb pack show <id> --json` alongside the VetroBox skill's `references/pack-authoring.md` to create your own custom character with arbitrary custom states and persona dialogue.
 
 > **License Separation**: The main `whiteboxlab/vetrobox` application repository is pure MIT and contains zero fan-art. All character packs in this repository are non-commercial derivative adaptations licensed under **[CC BY-NC-SA 4.0](LICENSE)** for personal, non-commercial use only. See [CREDITS.md](CREDITS.md) for full artist attribution.
 
 ---
 
-## Included Packs (`v1.0.0`)
+## Included Packs (`v2.0.0` · VetroPack v2 + Bundled Phrases)
 
 <table>
   <tr>
@@ -49,7 +51,7 @@ Independent community character pack registry for [VetroBox](https://github.com/
 
 ### Option 2: Offline ZIP Import
 
-Download any `*-v1.0.0.zip` from [Releases](https://github.com/whiteboxlab/vetrobox-packs/releases) and extract `<pack-id>/` under `%LOCALAPPDATA%\whiteboxlab\VetroBox\data\packs\`.
+Download any `*-v2.0.0.zip` from [Releases](https://github.com/whiteboxlab/vetrobox-packs/releases) and run `vb pack install <path-to-zip> --activate` (or extract `<pack-id>/` under `%LOCALAPPDATA%\whiteboxlab\VetroBox\data\packs\`).
 
 ---
 
@@ -58,7 +60,7 @@ Download any `*-v1.0.0.zip` from [Releases](https://github.com/whiteboxlab/vetro
 Fork this repository or host any HTTPS `registry.json` following the schema above, then paste your URL in VetroBox's registry input bar. Use [scripts/build_release.py](scripts/build_release.py) to package clean ZIP archives, generate preview cards, and refresh `registry.json` + `SHA256SUMS.txt`:
 
 ```powershell
-uv run --no-project --with pillow python scripts/build_release.py --source-dir <your-packs-dir> --version 1.0.0 --tag v1.0.0
+uv run --no-project --with pillow python scripts/build_release.py --source-dir <your-packs-dir> --version 2.0.0 --tag v2.0.0
 ```
 
 ---

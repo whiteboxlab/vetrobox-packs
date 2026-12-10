@@ -2,13 +2,15 @@
 
 [English](README.en.md) · [Credits & Attribution](CREDITS.md) · [主程序 VetroBox (MIT)](https://github.com/whiteboxlab/vetrobox)
 
-[VetroBox](https://github.com/whiteboxlab/vetrobox) 的独立社区扩展形象包仓库。每套形象包均包含 **2K `2560×1440 @ 24fps` 无缝循环动态壁纸** + **经典静图背景** + **五态 `512×512 @ 24fps` 透明 VP9 动态桌宠**（待机 / 专注敲键盘 / 摇铃提醒 / 傲娇生气 / 夜间闭眼打盹）。
+[VetroBox](https://github.com/whiteboxlab/vetrobox) 的独立社区扩展形象包仓库（**VetroPack v2**）。每套形象包均为自包含角色包，包含 **2K `2560×1440 @ 24fps` 无缝循环动态壁纸** + **经典静图背景** + **五态 `512×512 @ 24fps` 透明 VP9 动态桌宠**（待机 / 专注敲键盘 / 摇铃提醒 / 傲娇生气 / 夜间闭眼打盹）+ **77 句原厂专属人设台词（`phrases.json`，19 类全覆盖）**。
+
+> **自制角色打样推荐**：安装任意一套包后，直接对已接入 VetroBox Skill 的 AI 说「用 `vb pack show dafeiyu --json` 看看官方包结构，帮我做一个自己的专属角色包」，即可参考本仓库的标准 v2 结构快速生成自己的桌宠（支持无限自定义动作状态与专属台词）。
 
 > **协议隔离说明**：主程序 `whiteboxlab/vetrobox` 采用纯 MIT 协议且不包含任何第三方二创素材；本仓库全部角色包基于社区同人设定衍生制作，遵循 **[CC BY-NC-SA 4.0](LICENSE)**，**仅限个人学习与非商用自用**。详细原作者署名见 [CREDITS.md](CREDITS.md)。
 
 ---
 
-## 收录角色包（`v1.0.0`）
+## 收录角色包（`v2.0.0` · VetroPack v2 含原厂台词）
 
 <table>
   <tr>
@@ -49,7 +51,7 @@
 
 ### 方式二：离线导入 ZIP
 
-前往本仓库 [Releases](https://github.com/whiteboxlab/vetrobox-packs/releases) 下载任意 `*-v1.0.0.zip`，解压至 `%LOCALAPPDATA%\whiteboxlab\VetroBox\data\packs\`（使目录内直接包含 `<pack-id>/pack.json`），在 VetroBox 刷新或重新进入外观页即可识别。
+前往本仓库 [Releases](https://github.com/whiteboxlab/vetrobox-packs/releases) 下载任意 `*-v2.0.0.zip`，直接运行 `vb pack install <zip路径> --activate`（或解压至 `%LOCALAPPDATA%\whiteboxlab\VetroBox\data\packs\`），在 VetroBox 刷新或重新进入外观页即可识别。
 
 ---
 
@@ -82,7 +84,7 @@ VetroBox 使用开放的 `registry.json` 协议。你可以 Fork 本仓库或自
 仓库内自带打包脚本 [scripts/build_release.py](scripts/build_release.py)，自动剔除未引用的冗余文件、校验资产完整性、生成预览卡片并更新 `registry.json` 与 `SHA256SUMS.txt`：
 
 ```powershell
-uv run --no-project --with pillow python scripts/build_release.py --source-dir <your-packs-dir> --version 1.0.0 --tag v1.0.0
+uv run --no-project --with pillow python scripts/build_release.py --source-dir <your-packs-dir> --version 2.0.0 --tag v2.0.0
 ```
 
 ---
